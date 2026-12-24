@@ -122,7 +122,7 @@ function glob(){return 1+0.15*L(6)}
 function priceMult(){return (1+0.2*L(4))*glob()}
 function tapPow(){return 1+L(2)}
 function prodRate(){return 0.6*L(0)*glob()}
-function spawnMult(){return (1+0.3*L(1))*(1+0.15*S.dc)}
+function spawnMult(){return (1+0.3*L(1))*(1+0.15*S.dc)*(1+Math.min(S.served/100,2))}
 function fmt(n){n=Math.floor(n);if(n>=1e8)return (n/1e8).toFixed(n>=1e9?0:1)+"おく";if(n>=1e4)return (n/1e4).toFixed(n>=1e5?0:1)+"まん";return String(n)}
 function cost(i){return Math.ceil(BONS[i].base*Math.pow(1.4,L(i)))}
 var el=function(i){return document.getElementById(i)};
