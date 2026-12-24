@@ -112,7 +112,7 @@ var DECO=[
  {n:"こあがり",e:"🪑",c:25000},{n:"おおきな かんばん",e:"🪧",c:100000}
 ];
 var S;
-function fresh(){return {m:0,s:0,b:[0,0,0,0,0,0,0],mn:1,dc:0,t:Date.now(),served:0}}
+function fresh(){return {m:50,s:0,b:[0,0,0,0,0,0,0],mn:1,dc:0,t:Date.now(),served:0}}
 function load(){try{var r=localStorage.getItem("bonbon_onigiri_v1");if(r){var o=JSON.parse(r);if(o&&o.b)return o}}catch(e){}return fresh()}
 function save(){S.t=Date.now();try{localStorage.setItem("bonbon_onigiri_v1",JSON.stringify(S))}catch(e){}}
 S=load();
