@@ -90,7 +90,7 @@ footer a{color:inherit}
 </div>
 <div class="tabs"><button data-t="bon" class="on">ボン</button><button data-t="menu">メニュー</button><button data-t="deco">お店</button></div>
 <div class="list" id="list"></div>
-<footer>BON CREATIONS　© <a href="https://bon-creations.github.io/museum/">博物館へ</a>　<a href="#" id="reset">さいしょから</a></footer>
+<footer>BON CREATIONS　© <a href="https://bon-creations.github.io/museum/">博物館へ</a>　<a href="#" id="tutbtn">あそびかた</a>　<a href="#" id="reset">さいしょから</a></footer>
 </div>
 <div id="modal"><div id="mt"></div></div>
 <script>
@@ -224,7 +224,7 @@ el("list").addEventListener("click",function(e){
  else{var d=+b.dataset.d;c=DECO[d].c;if(S.m<c)return;S.m-=c;S.dc=d+1;drawStaff();hint("「"+DECO[d].n+"」を かざったよ！")}
  drawList();updTop();save();
 });
-el("reset").addEventListener("click",function(e){e.preventDefault();if(confirm("さいしょから はじめる？")){try{localStorage.removeItem("bonbon_onigiri_v1")}catch(x){}S=fresh();custs=[];acc={mogu:0,oko:0,spawn:2};drawCusts();drawStaff();drawList();updTop();hint("")}});
+el("reset").addEventListener("click",function(e){e.preventDefault();if(confirm("さいしょから はじめる？")){try{localStorage.removeItem("bonbon_onigiri_v1");localStorage.removeItem("bonbon_onigiri_tut")}catch(x){}S=fresh();custs=[];acc={mogu:0,oko:0,spawn:2};drawCusts();drawStaff();drawList();updTop();hint("")}});
 var last=performance.now(),sv=0,dr=0;
 function tick(now){
  var dt=Math.min((now-last)/1000,1);last=now;
@@ -249,7 +249,35 @@ function tick(now){
   if(got>0){S.m+=got;setTimeout(function(){modal("ねむボンが るすばんして<br><b>"+fmt(got)+"えん</b> かせいでくれたよ");},300)}
  }
 })();
+
+var TUT=[
+ "まず、大きなおにぎりを タップして にぎろう。にぎったぶんは ストックに たまるよ。",
+ "おきゃくさんが 来たら、そのおきゃくさんを タップして おにぎりを わたそう。",
+ "おきゃくさんは 少しずつ がまんできなくなるよ。はやめに わたそう！",
+ "かせいだ おかねで ボンを やとうと、おにぎりを 自動で にぎったり、お店を 手つだってくれるよ。",
+ "メニューを 上げると、もっと高いおにぎりが 売れるようになるよ。がんばってね！"
+];
+var tutStep=0;
+function showTut(){
+ tutStep=0;renderTut();el("modal").style.display="flex";
+}
+function renderTut(){
+ var last=tutStep>=TUT.length-1;
+ el("mt").innerHTML='<b>あそびかた（'+(tutStep+1)+'/'+TUT.length+'）</b><br>'+TUT[tutStep]+'<br>'+
+  (tutStep>0?'<button id="tutprev">もどる</button> ':'')+
+  '<button id="tutnext">'+(last?'はじめる':'つぎへ')+'</button>';
+ el("tutnext").onclick=function(){
+  if(last){closeTut()}else{tutStep++;renderTut()}
+ };
+ if(tutStep>0)el("tutprev").onclick=function(){tutStep--;renderTut()};
+}
+function closeTut(){
+ el("modal").style.display="none";
+ try{localStorage.setItem("bonbon_onigiri_tut","1")}catch(e){}
+}
 drawCusts();drawStaff();drawList();updTop();el("hint").textContent=baseHint();
+el("tutbtn").addEventListener("click",function(e){e.preventDefault();showTut()});
+try{if(!localStorage.getItem("bonbon_onigiri_tut"))showTut()}catch(e){showTut()}
 document.addEventListener("visibilitychange",function(){if(document.hidden)save()});
 window.addEventListener("pagehide",save);
 requestAnimationFrame(tick);
