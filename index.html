@@ -101,7 +101,7 @@ var BONS=[
  {id:"mogu",name:"もぐボン",base:30,d:function(l){return "おにぎりを じどうで にぎる（1びょうに "+(0.6*l).toFixed(1)+"こ）"}},
  {id:"niko",name:"にこボン",base:150,d:function(l){return "おきゃくさんが ふえる＋チップ（"+Math.round(l*10)+"%）／おにぎりを じどうで うって ボンに かえる（1びょうに "+(0.3*l).toFixed(1)+"こ）"}},
  {id:"hyoe",name:"ひょえボン",base:600,d:function(l){return "タップ1かいで "+(1+l)+"こ にぎれる（おてつだい）"}},
- {id:"oko",name:"おこボン",base:2500,d:function(l){return "ちゅうもんを てきぱき さばく（1びょうに "+(0.35*l).toFixed(2)+"にん）"}},
+ {id:"oko",name:"おこボン",base:2500,d:function(l){return "おきゃくさんを じどうで さばく（3びょうに 1にん ぶん×"+l+"）"}},
  {id:"tere",name:"てれボン",base:10000,d:function(l){return "おかねの やりくり上手（ねだん +"+Math.round(l*20)+"%）"}},
  {id:"nemu",name:"ねむボン",base:40000,d:function(l){return "るすばん（ねてる あいだも かせぐ）"}},
  {id:"niji",name:"にじボン",base:150000,d:function(l){return "ぜんぶの こうかに ばいりつ（+"+Math.round(l*15)+"%）"}}
@@ -260,7 +260,7 @@ function tick(now){
  var gone=false;
  custs.forEach(function(c){c.p-=dt/22});
  for(var i=custs.length-1;i>=0;i--)if(custs[i].p<=0){custs.splice(i,1);gone=true}
- if(L(3)>0){acc.oko+=0.35*L(3)*glob()*dt;if(acc.oko>=1&&custs.length&&S.s>=1){acc.oko-=1;serve(custs[0],true)}else if(acc.oko>1)acc.oko=1}
+ if(L(3)>0){acc.oko+=(1/3)*L(3)*glob()*dt;if(acc.oko>=1&&custs.length&&S.s>=1){acc.oko-=1;serve(custs[0],true)}else if(acc.oko>1)acc.oko=1}
  dr+=dt;if(dr>.25||gone){dr=0;var ws=el("custs").querySelectorAll(".cust");
   if(ws.length!==custs.length)drawCusts();else custs.forEach(function(c,k){ws[k].querySelector(".pat i").style.width=Math.max(0,c.p*100)+"%";ws[k].classList.toggle("warn",c.p<.3)});
   updTop();refreshBtns()}
