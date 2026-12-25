@@ -74,7 +74,7 @@ footer a{color:inherit}
 <div id="app">
 <h1>ぼんぼんおにぎり</h1>
 <div class="top">
- <div class="chip"><small>おかね</small><b id="money">0</b><small>えん</small></div>
+ <div class="chip"><small>おかね</small><b id="money">0</b><small>ボン</small></div>
  <div class="chip"><small>おにぎり</small><b id="stock">0</b><small>こ</small></div>
 </div>
 <div class="hint" id="hint"></div>
@@ -157,7 +157,7 @@ function serve(c,auto){
  var got=(base+tip)*goldM();S.m+=got;S.tot+=got;
  var i=custs.indexOf(c);if(i>=0)custs.splice(i,1);
  drawCusts();
- floatTxt("+"+fmt(got)+"えん"+(tip>0?" チップ！":""));
+ floatTxt("+"+fmt(got)+"ボン"+(tip>0?" チップ！":""));
  return true;
 }
 function floatTxt(t){
@@ -170,7 +170,7 @@ function baseHint(){if(S.served<1)return "おにぎりを タップ！ おきゃ
 function drawCusts(){
  var h="";
  custs.forEach(function(c,i){
-  h+='<div class="cust'+(c.p<.3?" warn":"")+'" data-i="'+i+'"><div class="face" style="background:'+c.col+'"><i></i></div><div class="ord"><b>'+MENU[c.m].e+" "+MENU[c.m].n+'</b>'+fmt(MENU[c.m].p*priceMult())+'えん</div><div class="pat"><i style="width:'+Math.max(0,c.p*100)+'%"></i></div></div>';
+  h+='<div class="cust'+(c.p<.3?" warn":"")+'" data-i="'+i+'"><div class="face" style="background:'+c.col+'"><i></i></div><div class="ord"><b>'+MENU[c.m].e+" "+MENU[c.m].n+'</b>'+fmt(MENU[c.m].p*priceMult())+'ボン</div><div class="pat"><i style="width:'+Math.max(0,c.p*100)+'%"></i></div></div>';
  });
  for(var j=custs.length;j<4;j++)h+='<div class="empty"></div>';
  el("custs").innerHTML=h;
@@ -187,27 +187,27 @@ function drawList(){
    var lock=i>0&&L(i-1)<1;
    if(lock){h+='<div class="item lock"><div class="ic">❔</div><div class="tx"><b>？？？</b><span>まえの ボンを やとうと あらわれるよ</span></div></div>';continue}
    var c=cost(i);
-   h+='<div class="item"><img src="'+IC[BONS[i].id]+'" alt=""><div class="tx"><b>'+BONS[i].name+(L(i)?" Lv."+L(i):"")+'</b><span>'+BONS[i].d(Math.max(L(i),1))+'</span></div><button data-b="'+i+'" '+(S.m<c?"disabled":"")+'>'+(L(i)?"きたえる":"やとう")+'<br>'+fmt(c)+'えん</button></div>';
+   h+='<div class="item"><img src="'+IC[BONS[i].id]+'" alt=""><div class="tx"><b>'+BONS[i].name+(L(i)?" Lv."+L(i):"")+'</b><span>'+BONS[i].d(Math.max(L(i),1))+'</span></div><button data-b="'+i+'" '+(S.m<c?"disabled":"")+'>'+(L(i)?"きたえる":"やとう")+'<br>'+fmt(c)+'ボン</button></div>';
   }
  }else if(tab==="upg"){
   UPG.forEach(function(u){
    if(S.u.indexOf(u.id)>=0)h+='<div class="item done"><div class="ic">'+u.e+'</div><div class="tx"><b>'+u.n+'</b><span>かった！ '+u.d+'</span></div></div>';
-   else h+='<div class="item"><div class="ic">'+u.e+'</div><div class="tx"><b>'+u.n+'</b><span>'+u.d+'</span></div><button data-u="'+u.id+'" '+(S.m<u.c?"disabled":"")+'>かう<br>'+fmt(u.c)+'えん</button></div>';
+   else h+='<div class="item"><div class="ic">'+u.e+'</div><div class="tx"><b>'+u.n+'</b><span>'+u.d+'</span></div><button data-u="'+u.id+'" '+(S.m<u.c?"disabled":"")+'>かう<br>'+fmt(u.c)+'ボン</button></div>';
   });
  }else if(tab==="tensei"){
   var g=Math.floor(Math.sqrt(S.tot/1e6));
-  h+='<div class="item"><div class="ic">⭐</div><div class="tx"><b>てんせい</b><span>これまでに '+fmt(S.tot)+'えん かせいだよ。<br>てんせいすると ⭐'+g+'こ もらえて、稼ぎが いまより +'+(2*g)+'%（⭐はぜんぶで '+S.pr+'こ）</span></div>'+(g>0?'<button id="tenseibtn">てんせい<br>⭐+'+g+'</button>':'<button disabled>まだ<br>むり</button>')+'</div>';
+  h+='<div class="item"><div class="ic">⭐</div><div class="tx"><b>てんせい</b><span>これまでに '+fmt(S.tot)+'ボン かせいだよ。<br>てんせいすると ⭐'+g+'こ もらえて、稼ぎが いまより +'+(2*g)+'%（⭐はぜんぶで '+S.pr+'こ）</span></div>'+(g>0?'<button id="tenseibtn">てんせい<br>⭐+'+g+'</button>':'<button disabled>まだ<br>むり</button>')+'</div>';
  }else if(tab==="menu"){
   MENU.forEach(function(m,k){
    var own=k<S.mn;
-   if(own)h+='<div class="item done"><div class="ic">'+m.e+'</div><div class="tx"><b>'+m.n+'</b><span>1こ '+fmt(m.p)+'えん（いま '+fmt(m.p*priceMult())+'えん）</span></div></div>';
-   else if(k===S.mn)h+='<div class="item"><div class="ic">'+m.e+'</div><div class="tx"><b>'+m.n+'</b><span>しんメニュー！ 1こ '+fmt(m.p)+'えん</span></div><button data-m="'+k+'" '+(S.m<m.c?"disabled":"")+'>かいはつ<br>'+fmt(m.c)+'えん</button></div>';
+   if(own)h+='<div class="item done"><div class="ic">'+m.e+'</div><div class="tx"><b>'+m.n+'</b><span>1こ '+fmt(m.p)+'ボン（いま '+fmt(m.p*priceMult())+'ボン）</span></div></div>';
+   else if(k===S.mn)h+='<div class="item"><div class="ic">'+m.e+'</div><div class="tx"><b>'+m.n+'</b><span>しんメニュー！ 1こ '+fmt(m.p)+'ボン</span></div><button data-m="'+k+'" '+(S.m<m.c?"disabled":"")+'>かいはつ<br>'+fmt(m.c)+'ボン</button></div>';
    else h+='<div class="item lock"><div class="ic">❔</div><div class="tx"><b>？？？</b><span>まえの メニューを つくると あらわれるよ</span></div></div>';
   });
  }else{
   DECO.forEach(function(d,k){
    if(k<S.dc)h+='<div class="item done"><div class="ic">'+d.e+'</div><div class="tx"><b>'+d.n+'</b><span>かざった！（おきゃくさん +15%）</span></div></div>';
-   else if(k===S.dc)h+='<div class="item"><div class="ic">'+d.e+'</div><div class="tx"><b>'+d.n+'</b><span>おみせを かざると おきゃくさんが ふえる（+15%）</span></div><button data-d="'+k+'" '+(S.m<d.c?"disabled":"")+'>かざる<br>'+fmt(d.c)+'えん</button></div>';
+   else if(k===S.dc)h+='<div class="item"><div class="ic">'+d.e+'</div><div class="tx"><b>'+d.n+'</b><span>おみせを かざると おきゃくさんが ふえる（+15%）</span></div><button data-d="'+k+'" '+(S.m<d.c?"disabled":"")+'>かざる<br>'+fmt(d.c)+'ボン</button></div>';
    else h+='<div class="item lock"><div class="ic">❔</div><div class="tx"><b>？？？</b><span>まえの かざりを つけると あらわれるよ</span></div></div>';
   });
  }
@@ -232,7 +232,7 @@ el("maker").addEventListener("click",function(){
  var n=tapPow()*(L(6)>0?glob():1);
  var sold=n*0.2,keep=n-sold;S.s+=keep;
  var cn=sold*MENU[S.mn-1].p*priceMult()*goldM();S.m+=cn;S.tot+=cn;
- floatTxt("+"+(keep%1?keep.toFixed(1):keep)+"こ"+(cn>0?" 💰+"+fmt(cn)+"えん":""));
+ floatTxt("+"+(keep%1?keep.toFixed(1):keep)+"こ"+(cn>0?" 💰+"+fmt(cn)+"ボン":""));
  updTop();if(hint.t==null)hint(baseHint());refreshBtns();
 });
 el("custs").addEventListener("click",function(e){
@@ -273,7 +273,7 @@ function tick(now){
  if(L(5)>0&&away>60){
   var best=MENU[S.mn-1].p*priceMult();
   var got=Math.floor(Math.min(away,7200)*L(5)*0.25*best/10);
-  if(got>0){S.m+=got;setTimeout(function(){modal("ねむボンが るすばんして<br><b>"+fmt(got)+"えん</b> かせいでくれたよ");},300)}
+  if(got>0){S.m+=got;setTimeout(function(){modal("ねむボンが るすばんして<br><b>"+fmt(got)+"ボン</b> かせいでくれたよ");},300)}
  }
 })();
 
