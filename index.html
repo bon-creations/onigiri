@@ -129,6 +129,7 @@ var UPG=[
 ];
 function upm(k){var m=1;UPG.forEach(function(u){if(u.k===k&&S.u.indexOf(u.id)>=0)m*=u.v});return m}
 function pm(){return 1+0.02*S.pr}
+function bonCost(i){return Math.ceil(cost(i)/10)}
 var goldUntil=0,goldNext=Date.now()+60000+Math.random()*60000;
 function goldM(){return Date.now()<goldUntil?5:1}
 var custs=[],acc={mogu:0,oko:0,spawn:2},tab="bon";
@@ -166,7 +167,7 @@ function floatTxt(t){
  w.appendChild(f);setTimeout(function(){f.remove()},850);
 }
 function hint(t){var h=el("hint");h.textContent=t;clearTimeout(hint.t);hint.t=setTimeout(function(){h.textContent=baseHint()},2500)}
-function baseHint(){if(S.served<1)return "おにぎりを タップ！ おきゃくさんを タップして わたそう";if(L(0)<1)return "おかねで ボンを やとおう（もぐボンが にぎってくれるよ）";return ""}
+function baseHint(){if(S.served<1)return "おにぎりを タップ！ おきゃくさんを タップして わたそう";if(L(0)<1)return "おにぎりで ボンを やとおう（もぐボンが にぎってくれるよ）";return ""}
 function drawCusts(){
  var h="";
  custs.forEach(function(c,i){
@@ -186,8 +187,8 @@ function drawList(){
   for(i=0;i<7;i++){
    var lock=i>0&&L(i-1)<1;
    if(lock){h+='<div class="item lock"><div class="ic">❔</div><div class="tx"><b>？？？</b><span>まえの ボンを やとうと あらわれるよ</span></div></div>';continue}
-   var c=cost(i);
-   h+='<div class="item"><img src="'+IC[BONS[i].id]+'" alt=""><div class="tx"><b>'+BONS[i].name+(L(i)?" Lv."+L(i):"")+'</b><span>'+BONS[i].d(Math.max(L(i),1))+'</span></div><button data-b="'+i+'" '+(S.m<c?"disabled":"")+'>'+(L(i)?"きたえる":"やとう")+'<br>'+fmt(c)+'ボン</button></div>';
+   var c=bonCost(i);
+   h+='<div class="item"><img src="'+IC[BONS[i].id]+'" alt=""><div class="tx"><b>'+BONS[i].name+(L(i)?" Lv."+L(i):"")+'</b><span>'+BONS[i].d(Math.max(L(i),1))+'</span></div><button data-b="'+i+'" '+(S.s<c?"disabled":"")+'>'+(L(i)?"きたえる":"やとう")+'<br>'+fmt(c)+'こ</button></div>';
   }
  }else if(tab==="upg"){
   UPG.forEach(function(u){
@@ -219,7 +220,7 @@ function refreshBtns(){
   if(!b.dataset.b&&!b.dataset.m&&!b.dataset.d&&!b.dataset.u)return;
   var c;
   if(b.dataset.u!==undefined){c=UPG.filter(function(x){return x.id===b.dataset.u})[0].c;b.disabled=S.m<c;return}
-  if(b.dataset.b!==undefined)c=cost(+b.dataset.b);else if(b.dataset.m!==undefined)c=MENU[+b.dataset.m].c;else c=DECO[+b.dataset.d].c;
+  if(b.dataset.b!==undefined){c=bonCost(+b.dataset.b);b.disabled=S.s<c;return}else if(b.dataset.m!==undefined)c=MENU[+b.dataset.m].c;else c=DECO[+b.dataset.d].c;
   b.disabled=S.m<c;
  });
 }
@@ -245,7 +246,7 @@ el("list").addEventListener("click",function(e){
  var b=e.target.closest("button");if(!b||b.disabled)return;var c;
  if(b.id==="tenseibtn"){doTensei();return}
  if(b.dataset.u!==undefined){var u=UPG.filter(function(x){return x.id===b.dataset.u})[0];if(S.m<u.c)return;S.m-=u.c;S.u.push(u.id);hint(u.n+"を かったよ！")}
- else if(b.dataset.b!==undefined){var i=+b.dataset.b;c=cost(i);if(S.m<c)return;S.m-=c;S.b[i]++;drawStaff();hint(BONS[i].name+"が はたらいてくれるよ！")}
+ else if(b.dataset.b!==undefined){var i=+b.dataset.b;c=bonCost(i);if(S.s<c)return;S.s-=c;S.b[i]++;drawStaff();hint(BONS[i].name+"が はたらいてくれるよ！")}
  else if(b.dataset.m!==undefined){var k=+b.dataset.m;c=MENU[k].c;if(S.m<c)return;S.m-=c;S.mn=k+1;hint("しんメニュー「"+MENU[k].n+"」が できたよ！")}
  else{var d=+b.dataset.d;c=DECO[d].c;if(S.m<c)return;S.m-=c;S.dc=d+1;drawStaff();hint("「"+DECO[d].n+"」を かざったよ！")}
  drawList();updTop();save();
@@ -256,7 +257,7 @@ function tick(now){
  var dt=Math.min((now-last)/1000,1);last=now;
  acc.mogu+=prodRate()*dt;if(acc.mogu>=1){var n=Math.floor(acc.mogu);S.s+=n;acc.mogu-=n}
  if(L(1)>0&&S.s>0){var sk=Math.min(S.s,0.3*L(1)*dt);S.s-=sk;var cc=sk*MENU[S.mn-1].p*priceMult()*goldM();S.m+=cc;S.tot+=cc}
- if(S.s>50){var ex=S.s-50;S.s=50;var ce=ex*0.5*MENU[S.mn-1].p*priceMult()*goldM();S.m+=ce;S.tot+=ce}
+ if(S.s>300){var ex=S.s-300;S.s=300;var ce=ex*0.5*MENU[S.mn-1].p*priceMult()*goldM();S.m+=ce;S.tot+=ce}
  acc.spawn-=dt*spawnMult();if(acc.spawn<=0){spawn();acc.spawn=4+Math.random()*2.5}
  var gone=false;
  custs.forEach(function(c){c.p-=dt/22});
@@ -300,7 +301,7 @@ var TUT=[
  "まず、大きなおにぎりを タップして にぎろう。にぎったぶんは ストックに たまるよ。",
  "おきゃくさんが 来たら、そのおきゃくさんを タップして おにぎりを わたそう。",
  "おきゃくさんは 少しずつ がまんできなくなるよ。はやめに わたそう！",
- "かせいだ おかねで ボンを やとうと、おにぎりを 自動で にぎったり、お店を 手つだってくれるよ。",
+ "ボンを やとうには おにぎりを つかうよ。やとうと、おにぎりを 自動で にぎったり、お店を 手つだってくれるよ。",
  "メニューを 上げると、もっと高いおにぎりが 売れるようになるよ。がんばってね！"
 ];
 var tutStep=0;
