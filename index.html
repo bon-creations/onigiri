@@ -256,6 +256,7 @@ function tick(now){
  var dt=Math.min((now-last)/1000,1);last=now;
  acc.mogu+=prodRate()*dt;if(acc.mogu>=1){var n=Math.floor(acc.mogu);S.s+=n;acc.mogu-=n}
  if(L(1)>0&&S.s>0){var sk=Math.min(S.s,0.3*L(1)*dt);S.s-=sk;var cc=sk*MENU[S.mn-1].p*priceMult()*goldM();S.m+=cc;S.tot+=cc}
+ if(S.s>50){var ex=S.s-50;S.s=50;var ce=ex*0.5*MENU[S.mn-1].p*priceMult()*goldM();S.m+=ce;S.tot+=ce}
  acc.spawn-=dt*spawnMult();if(acc.spawn<=0){spawn();acc.spawn=4+Math.random()*2.5}
  var gone=false;
  custs.forEach(function(c){c.p-=dt/22});
