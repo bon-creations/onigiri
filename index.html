@@ -103,7 +103,7 @@ var BONS=[
  {id:"niko",name:"にこボン",base:150,d:function(l){return "おきゃくさんが ふえる（+"+Math.round(l*30)+"%）"}},
  {id:"hyoe",name:"ひょえボン",base:600,d:function(l){return "タップ1かいで "+(1+l)+"こ にぎれる（おてつだい）"}},
  {id:"oko",name:"おこボン",base:2500,d:function(l){return "おきゃくさんを じどうで さばく（3びょうに 1にん ぶん×"+l+"）"}},
- {id:"tere",name:"てれボン",base:10000,d:function(l){return "おかねの やりくり上手（ねだん +"+Math.round(l*20)+"%）"}},
+ {id:"tere",name:"てれボン",base:10000,d:function(l){return "おかねの やりくり上手（ねだん +"+Math.round(l*10)+"%）"}},
  {id:"nemu",name:"ねむボン",base:40000,d:function(l){return "るすばん（ねてる あいだも かせぐ）"}},
  {id:"niji",name:"にじボン",base:150000,d:function(l){return "ぜんぶの こうかに ばいりつ（+"+Math.round(l*15)+"%）"}}
 ];
@@ -126,18 +126,18 @@ var UPG=[
  {id:"hashi",n:"てづくりのおはし",e:"🥢",c:500,d:"おにぎりを にぎる力 ×2",k:"tap",v:2},
  {id:"chirashi",n:"チラシ",e:"📄",c:2500,d:"おきゃくさんが ふえる ×1.5",k:"spawn",v:1.5},
  {id:"nabe",n:"おおきなおなべ",e:"🍲",c:12000,d:"じどうで にぎる速さ ×2",k:"prod",v:2},
- {id:"nori",n:"しんせんなのり",e:"🌿",c:60000,d:"おかねが ふえる ×1.5",k:"price",v:1.5}
+ {id:"nori",n:"しんせんなのり",e:"🌿",c:60000,d:"おかねが ふえる ×1.2",k:"price",v:1.2}
 ];
 function upm(k){var m=1;UPG.forEach(function(u){if(u.k===k&&S.u.indexOf(u.id)>=0)m*=u.v});return m}
 function pm(){return 1+0.02*S.pr}
 function bonCost(i){return Math.ceil(cost(i)/10)}
 var ORD=[0,3,1,2,4,5,6],PRE={3:0,1:3,2:1,4:2,5:4,6:5};
 var goldUntil=0,goldNext=Date.now()+60000+Math.random()*60000;
-function goldM(){return Date.now()<goldUntil?5:1}
+function goldM(){return Date.now()<goldUntil?3:1}
 var custs=[],acc={mogu:0,oko:0,spawn:2},tab="bon";
 function L(i){return S.b[i]}
 function glob(){return 1+0.15*L(6)}
-function priceMult(){return (1+0.2*L(4))*glob()*upm("price")*pm()}
+function priceMult(){return (1+0.1*L(4))*glob()*upm("price")*pm()}
 function tapPow(){return (1+L(2))*upm("tap")*pm()}
 function prodRate(){return 0.6*L(0)*glob()*upm("prod")*pm()*goldM()}
 function spawnMult(){return (1+0.3*L(1))*(1+0.15*S.dc)*(1+Math.min(S.served/100,2))*upm("spawn")}
