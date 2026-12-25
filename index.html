@@ -137,7 +137,7 @@ function goldM(){return Date.now()<goldUntil?3:1}
 var custs=[],acc={mogu:0,oko:0,spawn:2},tab="bon";
 function L(i){return S.b[i]}
 function glob(){return 1+0.15*L(6)}
-function priceMult(){return (1+0.1*L(4))*glob()*upm("price")*pm()}
+function priceMult(){return 0.6*(1+0.1*L(4))*glob()*upm("price")*pm()}
 function tapPow(){return (1+L(2))*upm("tap")*pm()}
 function prodRate(){return 0.6*L(0)*glob()*upm("prod")*pm()*goldM()}
 function spawnMult(){return (1+0.3*L(1))*(1+0.15*S.dc)*(1+Math.min(S.served/100,2))*upm("spawn")}
