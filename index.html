@@ -229,8 +229,11 @@ function updTop(){
 }
 function modal(t){el("mt").innerHTML=t+'<br><button id="mok">OK</button>';el("modal").style.display="flex";el("mok").onclick=function(){el("modal").style.display="none"}}
 el("maker").addEventListener("click",function(){
- var n=tapPow()*(L(6)>0?glob():1);S.s+=n;floatTxt("+"+(n%1?n.toFixed(1):n));updTop();if(hint.t==null)hint(baseHint());
- if(Math.random()<0.03&&S.mn>0){var cn=Math.max(3,Math.round(MENU[S.mn-1].p*priceMult()*5))*goldM();S.m+=cn;S.tot+=cn;floatTxt("💰+"+fmt(cn)+"えん");updTop();refreshBtns()}
+ var n=tapPow()*(L(6)>0?glob():1);
+ var sold=n*0.2,keep=n-sold;S.s+=keep;
+ var cn=sold*MENU[S.mn-1].p*priceMult()*goldM();S.m+=cn;S.tot+=cn;
+ floatTxt("+"+(keep%1?keep.toFixed(1):keep)+"こ"+(cn>0?" 💰+"+fmt(cn)+"えん":""));
+ updTop();if(hint.t==null)hint(baseHint());refreshBtns();
 });
 el("custs").addEventListener("click",function(e){
  var t=e.target.closest(".cust");if(!t)return;var c=custs[+t.dataset.i];if(c){serve(c);updTop();refreshBtns()}
