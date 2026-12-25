@@ -230,7 +230,7 @@ function updTop(){
 function modal(t){el("mt").innerHTML=t+'<br><button id="mok">OK</button>';el("modal").style.display="flex";el("mok").onclick=function(){el("modal").style.display="none"}}
 el("maker").addEventListener("click",function(){
  var n=tapPow()*(L(6)>0?glob():1);
- var sold=n*0.2,keep=n-sold;S.s+=keep;
+ var sold=n*0.05,keep=n-sold;S.s+=keep;
  var cn=sold*MENU[S.mn-1].p*priceMult()*goldM();S.m+=cn;S.tot+=cn;
  floatTxt("+"+(keep%1?keep.toFixed(1):keep)+"こ"+(cn>0?" 💰+"+fmt(cn)+"ボン":""));
  updTop();if(hint.t==null)hint(baseHint());refreshBtns();
